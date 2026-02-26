@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Identity/">
+    <Project Path="src/Services/Identity/InnoShop.Identity.Api/InnoShop.Identity.Api.csproj" />
+    <Project Path="src/Services/Identity/InnoShop.Identity.Application/InnoShop.Identity.Application.csproj" Id="76272bc2-c03b-4217-826a-5a3220ba53cf" />
+    <Project Path="src/Services/Identity/InnoShop.Identity.Domain/InnoShop.Identity.Domain.csproj" Id="49f12276-9e22-476d-96aa-7109c99d4422" />
+    <Project Path="src/Services/Identity/InnoShop.Identity.Infrastructure/InnoShop.Identity.Infrastructure.csproj" Id="8dd1e6b1-7ea5-45ef-ad5e-08ffe7b847f8" />
+  </Folder>
+  <Folder Name="/src/Services/Products/">
+    <Project Path="src/Services/Products/InnoShop.Products.Api/InnoShop.Products.Api.csproj" Id="4d80d0ae-9dd2-4181-9003-0b2c33115766" />
+    <Project Path="src/Services/Products/InnoShop.Products.Application/InnoShop.Products.Application.csproj" Id="d150f41d-e13a-4d66-b8be-cbf8d9e52a1b" />
+    <Project Path="src/Services/Products/InnoShop.Products.Domain/InnoShop.Products.Domain.csproj" Id="ebb2ea6f-340b-4c88-8ed8-63f1a71a5b12" />
+    <Project Path="src/Services/Products/InnoShop.Products.Infrastructure/InnoShop.Products.Infrastructure.csproj" Id="b5e87e64-11e4-4bb8-a5c1-95f29bee9bd7" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/InnoShop.Shared/InnoShop.Shared.csproj" Id="753c808e-2623-4c39-9c72-a06902571369" />
+  </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>

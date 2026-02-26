@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Docker Compose": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "innoshop.identity.api": "StartDebugging",
+        "innoshop.products.api": "StartDebugging"
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+services:
+  innoshop.identity.api:
+    image: ${DOCKER_REGISTRY-}innoshopidentityapi
+    build:
+      context: .
+      dockerfile: src/Services/Identity/InnoShop.Identity.Api/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres-identity;Port=5432;Database=identity_db;Username=${IDENTITY_DB_USER};Password=${IDENTITY_DB_PASSWORD}
+      - JwtSettings__SecretKey=${JWT_SECRET}
+      - EmailSettings__SmtpServer=mailhog
+      - EmailSettings__Username=${SMTP_USERNAME}
+      - EmailSettings__Password=${SMTP_PASSWORD}
+      - AppSettings__BaseUrl=http://localhost:5001
+      - ServiceUrls__ProductsApi=http://innoshop.products.api:8080
+      - SeedData__AdminEmail=${SEED_ADMIN_EMAIL}
+      - SeedData__AdminPassword=${SEED_ADMIN_PASSWORD}
+    ports:
+      - "5001:8080"
+    depends_on:
+      postgres-identity:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+    restart: on-failure
+
+  innoshop.products.api:
+    image: ${DOCKER_REGISTRY-}innoshopproductsapi
+    build:
+      context: .
+      dockerfile: src/Services/Products/InnoShop.Products.Api/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres-products;Port=5432;Database=products_db;Username=${PRODUCTS_DB_USER};Password=${PRODUCTS_DB_PASSWORD}
+      - JwtSettings__SecretKey=${JWT_SECRET}
+    ports:
+      - "5002:8080"
+    depends_on:
+      postgres-products:
+        condition: service_healthy
+    restart: on-failure
+
+  postgres-identity:
+    image: postgres:18-alpine
+    container_name: postgres-identity
+    environment:
+      POSTGRES_USER: ${IDENTITY_DB_USER}
+      POSTGRES_PASSWORD: ${IDENTITY_DB_PASSWORD}
+      POSTGRES_DB: identity_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_identity_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d identity_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: mailhog
+    ports:
+      - "1025:1025"  # SMTP server
+      - "8025:8025"  # Web UI
+
+  postgres-products:
+    image: postgres:18-alpine
+    container_name: postgres-products
+    environment:
+      POSTGRES_USER: ${PRODUCTS_DB_USER}
+      POSTGRES_PASSWORD: ${PRODUCTS_DB_PASSWORD}
+      POSTGRES_DB: products_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_products_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d products_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_identity_data:
+  postgres_products_data:
